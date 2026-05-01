@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  ns-checker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ns-checker:latest
+    container_name: ns-checker-app
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
